@@ -1,0 +1,29 @@
+[tools]
+node = { version = "24", corepack = true }
+"npm:nushell" = "latest"
+
+[tasks]
+  [tasks.clean]
+  run = "git clean -dX --exclude=\"!.env\" --exclude=\"!mise.local.toml\" --force"
+
+  [tasks.refresh]
+  depends = [ "clean" ]
+  run = [
+    "rm --force ./pnpm-lock.yaml",
+    "corepack enable",
+    "corepack up",
+    "pnpm install"
+  ]
+
+[hooks]
+postinstall = [
+  "corepack enable",
+  "pnpm install",
+]
+
+[env]
+_.file = ".env"
+_.path = "./node_modules/.bin"
+
+[settings]
+jobs = 8
