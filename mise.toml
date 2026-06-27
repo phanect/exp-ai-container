@@ -3,6 +3,9 @@ node = { version = "24", corepack = true }
 "npm:nushell" = "latest"
 
 [tasks]
+  [tasks.build]
+  run = "devcontainer build --docker-path=podman"
+
   [tasks.clean]
   run = "git clean -dX --exclude=\"!.env\" --exclude=\"!mise.local.toml\" --force"
 

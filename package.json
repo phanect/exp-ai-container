@@ -9,6 +9,7 @@
   "private": true,
   "type": "module",
   "devDependencies": {
+    "@devcontainers/cli": "latest",
     "@phanect/configs": "latest",
     "@phanect/lint": "latest",
     "@types/node": "^24.0.3",
